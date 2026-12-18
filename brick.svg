@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="64" viewBox="0 0 72 64">
+<defs>
+ <linearGradient id="top" x2=".4" y2="1"><stop stop-color="#ff9167"/><stop offset="1" stop-color="#ff5343"/></linearGradient>
+ <linearGradient id="left" x2="0" y2="1"><stop stop-color="#ff493e"/><stop offset="1" stop-color="#ff2b28"/></linearGradient>
+ <linearGradient id="right" x2="1" y2=".3"><stop stop-color="#cb172a"/><stop offset="1" stop-color="#e92924"/></linearGradient>
+ <linearGradient id="side" x2="1" y2="0"><stop stop-color="#ff553c"/><stop offset=".35" stop-color="#ff3929"/><stop offset=".9" stop-color="#cb172a"/></linearGradient>
+ <g id="stud">
+ <path fill="url(#side)" d="M-7 0h14v5a7 3.8 0 0 1-14 0Z"/>
+ <ellipse fill="#ff7757" stroke="#ff9e76" stroke-width=".9" rx="7" ry="3.65"/>
+ </g>
+</defs>
+<g transform="translate(3 1) rotate(-8 32 32)">
+ <path d="M2 20Q2 18 5 17L28 8Q31 7 34 8L58 18Q61 19 61 22V42Q61 44 58 45L34 56Q31 57 28 56L5 46Q2 45 2 42Z" fill="url(#right)"/>
+ <path d="M2 20L31 32V56.5Q30 56.6 28 56L5 46Q2 45 2 42Z" fill="url(#left)"/>
+ <path d="M3 21Q1 19 5 17L28 7Q31 6 34 7L59 18Q63 20 58 22L34 33Q31 34 28 33Z" fill="url(#top)"/>
+ <use href="#stud" x="31" y="9"/>
+ <use href="#stud" x="17" y="15.5"/>
+ <use href="#stud" x="46" y="15.5"/>
+ <use href="#stud" x="31" y="22"/>
+ <path d="M6 23L28 33Q31 34 34 33L57 22" stroke="#ff9371" stroke-width="1" fill="none"/>
+</g>
+<path d="M62 0Q63 9 71 10Q63 11 62 20Q61 11 53 10Q61 9 62 0" fill="#ffbd15"/>
+</svg>

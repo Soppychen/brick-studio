@@ -1,0 +1,22 @@
+{
+  "name": "brick-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5176 --strictPort",
+    "build": "vite build --base ./ && npm run offline",
+    "offline": "node scripts/offline.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4176",
+    "test": "node --test",
+    "test:browser": "node scripts/check.mjs",
+    "test:offline": "node scripts/check.mjs --offline"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1",
+    "vite": "7.3.6"
+  }
+}

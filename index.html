@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#a6dcff">
+  <title>积木工坊 · 自由拼搭</title>
+  <link rel="icon" href="./brick.svg">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="./brick.svg" alt="" draggable="false">积木工坊</div>
+    <span class="separator project-separator"></span>
+    <button id="rename" class="title" aria-label="重命名作品" data-tip="重命名作品"><span id="title"></span><i data-icon="pencil" data-size="16"></i></button>
+    <span id="status"><i data-icon="saved" data-size="18"></i><span>已自动保存</span></span>
+    <div class="header-actions">
+      <button id="undo" class="plain" data-icon="undo" aria-label="撤销" data-tip="撤销　⌘/Ctrl Z" disabled></button>
+      <button id="redo" class="plain" data-icon="redo" aria-label="重做" data-tip="重做　⌘/Ctrl ⇧ Z" disabled></button>
+      <span class="separator"></span>
+      <button id="sound" class="plain auxiliary" data-icon="sound" aria-label="关闭音效" data-tip="关闭音效"></button>
+      <button id="help" class="plain" data-icon="help" aria-label="操作帮助" data-tip="操作帮助　?"></button>
+      <button id="projects" class="btn light" aria-label="我的作品"><i data-icon="folder" data-size="20"></i><span>我的作品</span></button>
+      <button id="new" class="btn primary" aria-label="新建作品"><i data-icon="plus" data-size="20"></i><span>新建</span></button>
+    </div>
+  </header>
+  <main>
+    <svg class="sky" id="sky" viewBox="0 0 1600 960" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="air" x1="0" x2=".1" y1="0" y2="1"><stop stop-color="#91d2ff"/><stop offset=".64" stop-color="#c5eaff"/><stop offset="1" stop-color="#e3f6ff"/></linearGradient>
+        <radialGradient id="sun" cx=".54" cy=".5" r=".55"><stop stop-color="#f2fdff" stop-opacity=".7"/><stop offset="1" stop-color="#e0f7ff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="puff" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".57"/></linearGradient>
+        <path id="cloud" d="M32 90C-14 90-8 48 22 46Q30 45 37 48C39 21 69 14 87 27C106-19 176-4 176 37C196 25 222 39 222 59C261 49 275 90 237 90Z"/>
+        <path id="cloudlet" d="M12 56C-6 56-3 34 16 36C18 20 37 16 47 24C51-10 108-9 112 24C129 14 152 24 153 40C172 38 177 56 158 56Z"/>
+      </defs>
+      <rect width="1600" height="960" fill="url(#air)"/>
+      <rect width="1600" height="960" fill="url(#sun)"/>
+      <g fill="url(#puff)">
+        <use href="#cloud" transform="translate(210,126) scale(1.26)" opacity=".77"/>
+        <use href="#cloudlet" transform="translate(578,70) scale(.62)" opacity=".49"/>
+        <use href="#cloudlet" transform="translate(1250,168) scale(.95)" opacity=".68"/>
+        <use href="#cloud" transform="translate(1350,447) scale(1.45)" opacity=".73"/>
+        <use href="#cloudlet" transform="translate(290,585) scale(1)" opacity=".5"/>
+      </g>
+      <g fill="#fff">
+        <path opacity=".5" d="M0 722Q42 707 89 749C142 635 291 660 312 787Q416 740 477 863Q573 818 642 916Q727 896 775 960H0Z"/>
+        <path opacity=".62" d="M1600 676Q1513 661 1484 754C1424 741 1378 779 1372 815Q1290 793 1256 872Q1163 861 1123 929Q1053 894 956 960H1600Z"/>
+        <path opacity=".68" d="M1600 845Q1519 774 1467 865C1416 852 1380 888 1374 917Q1291 897 1233 960H1600ZM0 844Q99 790 154 864Q226 835 279 908Q361 877 435 960H0Z"/>
+      </g>
+    </svg>
+    <div id="shadow"><div></div></div>
+    <canvas id="scene" aria-label="三维积木拼搭区，拖动空白处旋转视角，滚轮缩放" tabindex="0"></canvas>
+    <div id="frame"></div>
+
+    <aside id="library" class="card">
+      <div class="heading"><i data-icon="blocks" data-size="23"></i><h2>积木库</h2>
+        <button id="collapse" class="plain" data-icon="collapse" data-size="18" data-tip="收起积木库" aria-label="收起积木库"></button>
+      </div>
+      <nav id="tabs" aria-label="积木分类">
+        <button data-tab="basic" class="active">基础砖</button>
+        <button data-tab="plates">薄板</button>
+        <button data-tab="special">特殊</button>
+        <button data-tab="mine" hidden>自制</button>
+      </nav>
+      <div id="tray"><div id="parts"></div></div>
+      <button id="design"><i data-icon="plus" data-size="18"></i>自定义积木</button>
+      <div id="color-area">
+        <div class="heading"><i data-icon="palette" data-size="22"></i><h2>颜色</h2>
+          <button id="more-colors" data-tip="调配新颜色" aria-label="调配新颜色"><i data-icon="plus" data-size="15"></i></button>
+        </div>
+        <div id="paints"></div>
+      </div>
+    </aside>
+    <button id="expand" class="card" aria-label="展开积木库" data-tip="展开积木库">
+      <i data-icon="blocks" data-size="24"></i><span>积木库</span><i data-icon="expand" data-size="16"></i>
+    </button>
+    <div class="base-strip">
+      <button class="stat" id="info" data-tip="设置底板大小和颜色" aria-label="底板设置">
+        <i data-icon="build" data-size="18"></i><span id="count"></span>
+        <span class="separator"></span><span>底板 <span id="board-size"></span></span><i data-icon="pencil" data-size="14"></i>
+      </button>
+      <button id="visibility" aria-label="隐藏底板" data-tip="隐藏底板　G"></button>
+    </div>
+
+    <div id="compass" aria-label="点击方向方块切换视角">
+      <div id="cube">
+        <button data-side="front" data-tip="正视图">前</button>
+        <button data-side="right" data-tip="右视图">右</button>
+        <button data-side="top" data-tip="切换俯视图　T">上</button>
+        <button data-side="bottom" data-tip="切换仰视图　U">下</button>
+        <button data-side="left" data-tip="左视图">左</button>
+        <button data-side="back" data-tip="后视图">后</button>
+      </div>
+    </div>
+    <div class="rail">
+      <div class="card controls">
+        <button id="zoom-in" aria-label="放大" data-icon="plus" data-size="23" data-tip="放大　+"></button>
+        <button id="zoom-level" data-tip="恢复至 100%" aria-label="恢复原始缩放">100%</button>
+        <button id="zoom-out" aria-label="缩小" data-icon="minus" data-size="23" data-tip="缩小　−"></button>
+        <span></span>
+        <button id="bottom" aria-label="切换仰视图" data-icon="under" data-size="22" data-tip="从下方看　U"></button>
+        <button id="home" aria-label="视角复位" data-icon="home" data-size="21" data-tip="视角复位　H"></button>
+      </div>
+    </div>
+    <div class="shot-tools card controls">
+      <button id="camera" data-icon="camera" aria-label="拍摄作品" data-tip="保存图片"></button>
+      <span></span>
+      <button id="full" data-icon="full" aria-label="全屏" data-tip="全屏　F"></button>
+    </div>
+    <section id="tools" aria-label="拼搭工具">
+      <div class="toolbar card" role="toolbar" aria-label="编辑积木">
+        <button data-tool="select" class="active" data-tip="选中或拖动积木　V"><i data-icon="select"></i>选择</button>
+        <button data-tool="build" data-tip="连续拼搭　B"><i data-icon="build"></i>拼搭</button>
+        <button data-tool="paint" data-tip="点积木换色　P"><i data-icon="paint"></i>涂色</button>
+        <span class="separator"></span>
+        <button data-tool="rotate" data-tip="旋转积木 90°　R"><i data-icon="rotate"></i>旋转</button>
+        <button data-tool="copy" data-tip="复制积木　C"><i data-icon="copy"></i>复制</button>
+        <button data-tool="erase" data-tip="点击拆除　E"><i data-icon="erase"></i>拆除</button>
+      </div>
+      <div class="hints">
+        <span><i data-icon="mouse" data-size="16"></i>拖动空白处旋转</span>
+        <span><i data-icon="scroll" data-size="16"></i>滚轮缩放</span>
+        <span><i data-icon="hand" data-size="16"></i>右键平移</span>
+      </div>
+    </section>
+    <div id="context" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <div id="tooltip" role="tooltip" hidden></div>
+    <div id="loading"><span>正在准备积木…</span></div>
+  </main>
+
+  <dialog id="modal">
+    <div class="modal-heading"><h2></h2><button id="close" class="plain" aria-label="关闭" data-icon="close"></button></div>
+    <div id="modal-body"></div>
+  </dialog>
+  <input type="file" id="open-file" accept=".json,application/json" hidden>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
