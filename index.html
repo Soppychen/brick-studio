@@ -7,6 +7,7 @@
   <title>积木工坊 · 自由拼搭</title>
   <link rel="icon" href="./brick.svg">
   <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/architect.css">
 </head>
 <body>
   <header>
@@ -20,6 +21,7 @@
       <span class="separator"></span>
       <button id="sound" class="plain auxiliary" data-icon="sound" aria-label="关闭音效" data-tip="关闭音效"></button>
       <button id="help" class="plain" data-icon="help" aria-label="操作帮助" data-tip="操作帮助　?"></button>
+      <button id="assistant" class="btn magic" aria-label="帮我搭" data-tip="用文字或图片设计积木"><i data-icon="magic" data-size="19"></i><span>帮我搭</span></button>
       <button id="projects" class="btn light" aria-label="我的作品"><i data-icon="folder" data-size="20"></i><span>我的作品</span></button>
       <button id="new" class="btn primary" aria-label="新建作品"><i data-icon="plus" data-size="20"></i><span>新建</span></button>
     </div>
@@ -80,6 +82,7 @@
         <span class="separator"></span><span>底板 <span id="board-size"></span></span><i data-icon="pencil" data-size="14"></i>
       </button>
       <button id="visibility" aria-label="隐藏底板" data-tip="隐藏底板　G"></button>
+      <button id="steps" aria-label="搭建步骤" data-tip="搭建步骤与零件清单"><i data-icon="layers" data-size="18"></i></button>
     </div>
 
     <div id="compass" aria-label="点击方向方块切换视角">
@@ -129,8 +132,8 @@
     <div id="loading"><span>正在准备积木…</span></div>
   </main>
 
-  <dialog id="modal">
-    <div class="modal-heading"><h2></h2><button id="close" class="plain" aria-label="关闭" data-icon="close"></button></div>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-heading"><h2 id="modal-title"></h2><button id="close" class="plain" aria-label="关闭" data-icon="close"></button></div>
     <div id="modal-body"></div>
   </dialog>
   <input type="file" id="open-file" accept=".json,application/json" hidden>

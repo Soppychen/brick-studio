@@ -188,14 +188,14 @@ export class Stage {
     this.sync()
     return this.baseVisible
   }
-  fit(yaw,pitch) {
-    const r = this.doc.size/2
+  fit(yaw,pitch,doc=this.doc) {
+    const r = doc.size/2
     const cos = Math.cos(yaw), sin = Math.sin(yaw)
     const cp = Math.cos(pitch), sp = Math.sin(pitch)
     const extent = (Math.abs(sin)+Math.abs(cos))*r
     let max = extent*Math.abs(sp)+.22*cp
     const min = -extent*Math.abs(sp)-.62*cp
-    for (const b of this.doc.bricks) {
+    for (const b of doc.bricks) {
       const [w,d] = dimensions(b.shape,b.turn)
       const x = b.x-r+(sin*sp<0?w:0)
       const z = b.z-r+(cos*sp<0?d:0)

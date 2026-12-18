@@ -95,6 +95,7 @@ function updateScene(fit=false) {
   document.title=doc.name+' · 积木工坊'
   $('#count').textContent=doc.bricks.length+' 块'
   $('#visibility').disabled=!doc.bricks.length
+  $('#steps').disabled=!doc.bricks.length
   $('#board-size').textContent=doc.size+' × '+doc.size
   $('#undo').disabled=history.past.length===0
   $('#redo').disabled=history.future.length===0
@@ -633,6 +634,8 @@ function bindEvents() {
   click('#sound',()=>{store.sound=!store.sound;soundState();effect('snap')})
   click('#help',()=>panels.help())
   click('#design',()=>panels.design())
+  click('#assistant',()=>panels.assistant())
+  click('#steps',()=>panels.guide())
   click('#new',()=>panels.start())
   click('#projects',()=>panels.projects())
   click('#info',()=>panels.start(true))

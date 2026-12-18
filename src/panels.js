@@ -3,6 +3,7 @@ import { empty, decode, Board } from './world.js'
 import { icon } from './icons.js'
 import { store, download, exportDoc } from './storage.js'
 import { cottage, roujiamo } from './scenes.js'
+import { architect } from './architect.js'
 
 const $=s=>document.querySelector(s)
 const modal=$('#modal')
@@ -89,6 +90,8 @@ export async function snapshot(stage,name) {
 
 function help() {
   const rows=[
+    ['帮我搭','输入物品或上传图片，预览后另存为新作品'],
+    ['底板旁的叠层按钮','查看当前作品的搭建步骤和零件清单'],
     ['从积木库拖到凸点上','单击积木后也能连续拼搭'],
     ['单击已放好的积木','选择后可拖动或直接点颜色换色'],
     ['拖动空白处或按住空格拖动','旋转视角'],
@@ -421,5 +424,7 @@ export function dialogs(api) {
       api.toast('未能读取作品，请选择积木工坊导出的 JSON 文件',3000)
     }
   }
-  return { help,confirm,rename,start,projects,design:()=>designer(api),paint:()=>paintPanel(api.color(),api.chooseColor) }
+  const designApi={...api,show,close,remember}
+  return { help,confirm,rename,start,projects,assistant:()=>architect(designApi),
+    guide:()=>architect(designApi,api.project()),design:()=>designer(api),paint:()=>paintPanel(api.color(),api.chooseColor) }
 }

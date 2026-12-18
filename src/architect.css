@@ -1,0 +1,192 @@
+/* Automatic designs share the same scene, studs and palette as free play. */
+.btn.magic {margin-left:12px; color:#5a48bc; background:#efecff}
+.btn.magic:hover {background:#e5dfff; color:#4033a2}
+#steps {color:#396db1; width:32px; height:31px; margin:0 3px 0 -3px; border-radius:12px}
+#steps:hover:not(:disabled) {background:#dfedff; color:var(--brand)}
+@media (max-width:1130px) {
+  .btn.magic {margin-left:4px}
+  #steps {width:28px}
+  #info .separator {margin:0}
+}
+@media (min-width:761px) and (max-width:935px) {
+  #info {gap:4px; padding-inline:7px 3px; font-size:11px}
+  #visibility,#steps {width:28px}
+  #info i:last-child {display:none}
+}
+@media (max-width:760px), (max-height:540px) {
+  .header-actions .btn.magic {width:auto; padding:0 10px; gap:4px; font-size:13px}
+  .header-actions .btn.magic span {display:block}
+}
+@media (max-width:510px) {
+  #rename {max-width:15vw}
+  .header-actions .btn.magic {font-size:12px; padding:0 7px}
+  .btn.magic .icon {height:16px; width:16px}
+}
+@media (max-width:416px) {
+  #rename {display:none}
+}
+@media (max-width:356px) {
+  .header-actions .btn.magic {width:32px; padding:0}
+  .header-actions .btn.magic span {display:none}
+  .header-actions #help {display:none}
+}
+dialog.architect {width:min(938px,calc(100vw - 30px)); max-height:calc(100dvh - 28px)}
+.architect #modal-body {padding-bottom:22px}
+.architect .modal-heading {padding-bottom:18px}
+#workspace {
+  display:grid; grid-template-columns:minmax(292px,36%) minmax(0,1fr);
+  column-gap:24px; row-gap:20px; font-size:14px; line-height:1.45;
+}
+#workspace button {font-size:13px; gap:5px}
+#workspace button:focus-visible {outline-offset:1px}
+#workspace textarea,#workspace select {font:inherit; color:var(--ink); outline:none; user-select:text}
+#workspace textarea {font-size:16px; font-weight:500; padding:1px; resize:none; width:100%; height:69px; background:transparent; border:0; line-height:1.5}
+#workspace textarea::placeholder{color:#8195ad}
+#workspace b {font-weight:650}
+.source-head,.designer-row,.step-head,.brief-actions,.design-bottom {display:flex; align-items:center; justify-content:space-between; gap:8px}
+.source-head {margin-bottom:10px; height:23px; color:#314d6d}
+.source-head button,.designer-row button,.step-head button,#speak-note button {color:#216de4}
+#spec,#manual {min-width:0; align-self:start}
+.switch-source {display:flex; background:#edf2fa; border-radius:14px; padding:4px; margin-bottom:17px; gap:3px}
+#workspace .switch-source button {height:37px; flex:1; border-radius:11px; color:#566e8b; font-size:14px}
+#workspace .switch-source [aria-pressed=true] {background:#fff; color:#216de4; box-shadow:0 2px 6px #28476f19}
+#by-text label {display:block; color:#344b6c; font-weight:650; margin-bottom:8px}
+.brief-box {border-radius:14px; border:1.5px solid #d8e3ef; background:#f8fbff; padding:12px}
+.brief-box:focus-within {border-color:#4092fb; box-shadow:0 0 0 3px #1976ef10}
+.brief-actions {margin-top:2px}
+.brief-actions button {height:31px; color:#55749b}
+#workspace #regenerate {border-radius:9px; padding:0 10px; background:#e4efff; margin-left:auto; color:#1764df}
+#workspace #regenerate:hover {background:#d4e8ff}
+#speak-note {font-size:12px; padding:9px 10px; margin-top:8px; border-radius:11px; color:#485f7e; background:#ecf4ff}
+#speak-note span {display:block}
+#speak-note button {padding:5px 12px 0 0}
+.idea-controls,#catalog {margin-top:18px}
+.idea-list {display:flex; flex-wrap:wrap; gap:7px}
+#workspace .idea-list button {height:31px; line-height:1; padding:0 11px; border-radius:10px; background:#f0f5fb; color:#47617d; font-weight:550}
+#workspace .idea-list button:hover,#open-catalog:hover {background:#e4efff; color:#1764df}
+#open-catalog {display:flex; width:100%; background:#f1efff; border-radius:11px; padding:11px 12px; margin-top:14px; color:#6552c8}
+#open-catalog .icon:last-child {margin-left:auto}
+.catalog-scroll {max-height:205px; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin}
+.catalog-scroll .idea-list {padding:1px 0 10px}
+.catalog-scroll b {display:block; width:100%; font-size:12px; color:#7185a0}
+.draft-tip {font-size:12px; color:#5b718d; line-height:1.65; margin-top:12px}
+#draft-preview {display:flex; flex-direction:column; min-width:0; min-height:405px; background:#f0f7fe; border-radius:20px; overflow:hidden}
+#model-area {position:relative; flex:1; min-height:325px; isolation:isolate; background:radial-gradient(ellipse at 54% 68%,#f7fcff 0,#e2f4ff 53%,#cceaff 100%)}
+#model-area::before {content:""; position:absolute; inset:0; background-image:radial-gradient(#669bda36 1px,transparent 1.1px); background-size:18px 18px; mask-image:linear-gradient(#0009,transparent 66%,#0004)}
+#draft-bar {position:absolute; inset:13px 14px auto 16px; display:flex; align-items:center; justify-content:space-between; gap:8px; pointer-events:none}
+#preview-name {overflow:hidden; text-overflow:ellipsis; color:#2d526f; white-space:nowrap; flex:1}
+.study-views {display:flex; border-radius:11px; box-shadow:0 2px 8px #265f9a0f; background:#ffffffda; padding:3px; pointer-events:auto}
+#workspace .study-views button {font-size:12px; color:#4e6e92; border-radius:8px; height:26px; padding:0 8px}
+#workspace .study-views button:hover {color:#1764df; background:#eaf3ff}
+#workspace .study-views button:last-child {width:26px; color:#236ee2}
+#preview-caption {position:absolute; bottom:12px; text-align:center; padding:0 10px; font-size:12px; color:#4b6d8f; pointer-events:none; width:100%}
+.study,.study canvas,.study-shadow,.study-shadow div {position:absolute; inset:0; width:100%; height:100%}
+.study canvas {cursor:grab; touch-action:none; outline:none}
+.study canvas:active {cursor:grabbing}
+.study canvas:focus-visible {box-shadow:inset 0 0 0 2px #398bfc}
+.study-shadow {opacity:.24; transform:translateY(7px); filter:blur(10px); pointer-events:none}
+.study-shadow div {background:#1f547a}
+.study-frame {position:absolute; inset:56px 7% 41px; pointer-events:none; visibility:hidden}
+.design-stats {display:flex; align-items:center; justify-content:space-evenly; padding:15px 0; color:#354f75}
+.design-stats span {display:flex; align-items:center; justify-content:center; flex:1; gap:7px; font-variant-numeric:tabular-nums}
+.design-stats .icon {color:#5589c8}
+.design-stats span+span {border-left:1px solid #d3e2f1}
+.design-bottom {grid-column:1/-1; padding-top:17px; border-top:1px solid #e7edf6}
+.design-bottom span {font-size:13px; color:#657c98}
+.design-bottom span.issue {color:#b54a2d}
+.design-bottom>div {display:flex; align-items:center; gap:12px}
+#workspace .design-bottom button {font-size:14px; gap:6px}
+#preview-empty {display:flex; flex-direction:column; position:absolute; inset:0; align-items:center; justify-content:center; padding:24px; text-align:center; color:#456382; gap:18px; font-size:15px}
+#preview-empty svg {color:#82b7f2}
+.draft-empty .study,.draft-empty #draft-bar,.draft-empty #preview-caption,.draft-empty .design-stats {visibility:hidden}
+#drop-image {display:flex; width:100%; flex-direction:column; border:1.5px dashed #89bafc; border-radius:16px; background:#f4f9ff; color:#2671dc; height:238px}
+#drop-image b {font-size:15px; margin:7px 0 2px}
+#drop-image span {font-size:12px; color:#6b83a1; font-weight:450}
+#drop-image:hover {background:#e4f2ff}
+#workspace.dropping {box-shadow:inset 0 0 0 3px #4593f9}
+#by-photo .source-head {margin-bottom:7px}
+.mask-editor {display:flex; gap:9px; height:118px}
+.mask-view {flex:1; min-width:0; border-radius:11px; display:grid; place-items:center; overflow:hidden; background:repeating-conic-gradient(#e9edf5 0 25%,#f9fbfe 0 50%) 0/17px 17px}
+#cutout {touch-action:none; cursor:crosshair; height:auto; width:auto; max-width:100%; max-height:118px}
+#brush {display:flex; flex-direction:column; gap:5px}
+#brush button {flex:1; width:72px; background:#f0f4fa; color:#55708a; border-radius:10px}
+#brush [aria-pressed=true] {background:#e4f0ff; color:#1469dd}
+.designer-row {margin-top:12px; color:#4c617a; font-size:13px; font-weight:550; min-height:25px}
+.designer-row select {flex:1; height:32px; padding:0 7px; background:#f6f9fd; border:1px solid #d9e4ef; border-radius:8px}
+.designer-row output {min-width:44px; text-align:right; font-size:12px; color:#42628c}
+#workspace input[type=range] {flex:1; accent-color:#2683fa; cursor:pointer; min-width:44px; width:auto}
+#workspace .choice button {height:36px}
+#manual-name {white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.step-head {margin-top:18px}
+.step-head strong {font-size:18px; color:#1b62d2}
+.step-slider {display:flex; align-items:center; gap:9px; margin-top:14px}
+.step-slider button {height:34px; width:34px; color:#1e70eb; background:#eaf3ff; border-radius:10px}
+#manual .choice {margin-top:16px}
+#part-list {margin-top:10px; max-height:205px; min-height:178px; padding-right:4px; overflow:auto; scrollbar-width:thin; overscroll-behavior:contain}
+#part-list>div {display:flex; align-items:center; padding:5px 3px; gap:12px; border-bottom:1px solid #eef2f7; font-size:13px; font-weight:600}
+#part-list img {width:54px; height:39px; object-fit:contain}
+#part-list span {min-width:0; overflow-wrap:anywhere}
+#part-list small {display:block; font-weight:500; color:#7087a2; font-size:11px}
+#part-list b {margin-left:auto; white-space:nowrap; color:#226ce9}
+#save-plan {margin-top:12px; width:100%; height:38px}
+.just-view #draft-preview {grid-column:1/-1; min-height:min(66dvh,580px)}
+@media(max-width:820px) {
+  #workspace {column-gap:16px; grid-template-columns: minmax(254px,38%) minmax(0,1fr)}
+  .architect #modal-body {padding-inline:19px}
+  #workspace .idea-list button {padding-inline:8px; font-size:12px}
+  .design-stats {font-size:12px}
+  .design-stats span {gap:4px}
+  .design-bottom span {font-size:12px}
+  .design-bottom>div {gap:7px}
+}
+@media (max-width:680px) {
+  dialog.architect {width:min(520px,calc(100vw - 16px)); max-height:calc(100dvh - 16px); border-radius:19px}
+  .architect .modal-heading {padding:12px 16px 9px}
+  .architect #modal-body {padding:3px 14px 0}
+  #workspace {display:flex; flex-direction:column; gap:12px; font-size:13px}
+  #spec,#manual {width:100%}
+  .switch-source {margin-bottom:11px}
+  #workspace .switch-source button {height:32px; font-size:13px}
+  #draft-preview {flex:none; min-height:0; height:clamp(270px,40dvh,355px); border-radius:15px}
+  #model-area {min-height:0}
+  .study-frame {inset:44px 6% 34px}
+  #draft-bar {inset:8px 9px auto 11px}
+  #preview-name {font-size:12px}
+  #preview-caption {font-size:11px; bottom:7px}
+  .design-stats {padding:10px 0}
+  .design-bottom {position:sticky; z-index:3; bottom:0; flex-direction:column; align-items:stretch; gap:7px; background:white; padding:9px 0 15px}
+  .design-bottom span {font-size:11px; text-align:center}
+  .design-bottom>div button {flex:1; padding:0 5px; white-space:nowrap; height:38px}
+  #workspace .design-bottom button {font-size:13px}
+  #by-text label {display:none}
+  #workspace textarea {height:43px; font-size:15px}
+  .brief-box {padding:9px}
+  .idea-controls,#catalog {margin-top:10px}
+  .source-head {margin-bottom:6px}
+  #open-catalog {padding:8px 10px; margin-top:8px}
+  #workspace .idea-list {gap:5px}
+  #workspace .idea-list button {height:27px}
+  .draft-tip {margin-top:6px; font-size:11px}
+  #drop-image {height:135px}
+  .mask-editor,#cutout {max-height:95px}
+  .designer-row {margin-top:6px}
+  #manual .choice {margin-top:9px}
+  #part-list {min-height:50px; max-height:102px; display:grid; grid-template-columns:1fr 1fr; gap:2px 8px; align-content:start}
+  #part-list>div {font-size:11px; gap:4px; padding:2px}
+  #part-list img {width:36px; height:29px}
+  #part-list small {font-size:10px}
+  .step-head,.step-slider {margin-top:6px}
+  #save-plan {margin-top:8px; height:34px}
+  .reading #draft-preview {order:-1}
+}
+@media (max-height:660px) and (min-width:681px) {
+  .architect .modal-heading {padding-block:12px 8px}
+  .architect #modal-body {padding-bottom:0}
+  .design-bottom {position:sticky; bottom:0; background:white; padding:10px 0 15px}
+  #workspace {row-gap:12px}
+  #model-area {min-height:248px}
+  #draft-preview {min-height:315px}
+  #part-list {min-height:116px; max-height:146px}
+  .idea-controls,#catalog {margin-top:10px}
+  #workspace textarea {height:48px}
+}

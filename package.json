@@ -10,6 +10,8 @@
     "preview": "vite preview --host 127.0.0.1 --port 4176",
     "test": "node --test",
     "test:browser": "node scripts/check.mjs",
+    "test:design": "node scripts/check.mjs --design --dist && node scripts/check.mjs --design --offline",
+    "verify:local": "npm test && npm run build && npm run test:design && npm run test:offline",
     "test:offline": "node scripts/check.mjs --offline"
   },
   "dependencies": {

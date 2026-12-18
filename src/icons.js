@@ -1,4 +1,13 @@
 const paths = {
+  magic:'<path d="m4 20 3 1L19 9l-4-4L3 17l1 3ZM12 8l4 4M5 2v6M2 5h6M19 15v6m-3-3h6M20 2v3m-1.5-1.5h3"/>',
+  layers:'<path d="M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/>',
+  photo:'<rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 4 4 5-7 5 6"/>',
+  voice:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/>',
+  play:'<path fill="currentColor" stroke-width="1" d="M6 4v16l14-8Z"/>',
+  pause:'<path stroke-width="4" d="M8 5v14M16 5v14"/>',
+  text:'<path d="M3 7V4h18v3m-9-3v16m-5 0h10"/>',
+  back:'<path d="m14 5-7 7 7 7"/>',
+  shuffle:'<path d="M3 5h2c6 0 8 14 14 14h2m-4 3 4-3-4-3M3 19h2c2 0 3.5-1.6 5-4m4-6c1-2 3-4 5-4h2m-4-3 4 3-4 3"/>',
   eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   hidden:'<path d="M3 3l18 18M10 5.2Q11 5 12 5c6.5 0 10 7 10 7s-1.3 2.3-3.5 4.1M6.4 6.6C3.6 8.5 2 12 2 12s3.5 7 10 7c1.9 0 3.5-.6 4.8-1.2M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   under:'<path d="m3 9 9 4.8L21 9v5l-9 5-9-5zM12 14v5M3 9l2.5-1.4m13 0L21 9M12 9V1.7M8.5 5 12 1.5 15.5 5"/>',
